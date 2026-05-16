@@ -1,70 +1,92 @@
-# Getting Started with Create React App
+# goldemo 💰
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+> B2B Kuyumcu Platform — **React Frontend**. [goldb2b-backend](https://github.com/bartug/goldb2b-backend)'in web arayüzü.
 
-## Available Scripts
+OTP ile giriş yapan kuyumcular için ürün listeleme, sipariş oluşturma; admin için dashboard, ürün yönetimi, sipariş takibi.
 
-In the project directory, you can run:
+## Tech Stack
 
-### `npm start`
+| Katman | Teknoloji |
+|--------|-----------|
+| Framework | React 19 (Create React App) |
+| Routing | react-router-dom v7 |
+| HTTP | axios (interceptor + JWT refresh) |
+| Styling | Tailwind CSS 3 + PostCSS |
+| Icons | lucide-react |
+| Testing | @testing-library/react, jest-dom |
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Klasör Yapısı
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```
+src/
+├── App.js
+├── pages/
+│   ├── LoginPage.jsx         # OTP login
+│   ├── admin/                # Admin paneli
+│   └── user/                 # Kuyumcu sayfaları
+├── components/
+│   ├── layout/               # Header, Sidebar, Layout
+│   └── ui/                   # Button, Modal, Card, vb.
+├── api/
+│   ├── axiosInstance.js      # base axios + interceptor
+│   ├── authApi.js            # /auth/send-otp, /auth/verify
+│   ├── adminApi.js
+│   ├── productApi.js
+│   ├── orderApi.js
+│   ├── userApi.js
+│   └── notificationApi.js
+├── context/                  # Auth context, vb.
+└── data/                     # static/mock data
+```
 
-### `npm test`
+## Hızlı Başlangıç
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### 1. Bağımlılıkları yükle
+```bash
+npm install
+```
 
-### `npm run build`
+### 2. `.env` dosyası oluştur
+```env
+REACT_APP_API_BASE_URL=http://localhost:8080/api
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 3. Geliştirme sunucusunu çalıştır
+```bash
+npm start
+# → http://localhost:3000
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Backend'i ayrı bir terminalde başlatmalısın → [goldb2b-backend](https://github.com/bartug/goldb2b-backend) README'sine bak.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Build
 
-### `npm run eject`
+```bash
+npm run build
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+`build/` klasörü çıkarır → herhangi bir statik web sunucuyla deploy edilebilir.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Test
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+npm test
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Sayfalar
 
-## Learn More
+**Kullanıcı (kuyumcu):**
+- Login (OTP)
+- Ürün listesi + detay
+- Sipariş oluşturma
+- Sipariş geçmişi
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+**Admin:**
+- Dashboard (KPI'lar)
+- Ürün yönetimi (CRUD)
+- Sipariş yönetimi
+- Bildirim gönderme
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Lisans
 
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+MIT
